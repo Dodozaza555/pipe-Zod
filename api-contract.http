@@ -1,0 +1,167 @@
+@host = http://localhost:3000/v1
+
+### Equipments - อ่านรายการทั้งหมด หน้าแรก
+GET {{host}}/equipments?page=1&limit=3
+
+### Equipments - กรอง type และ status พร้อมกัน
+GET {{host}}/equipments?type=laptop&status=available
+
+### Equipments - ค้นหาด้วยชื่อ
+GET {{host}}/equipments/search?q=กล้อง
+
+### Equipments - อ่านรายตัว
+GET {{host}}/equipments/1
+
+### Equipments - สร้างรายการ คาดหวัง 201
+POST {{host}}/equipments
+Content-Type: application/json
+
+{
+  "name": "ไมโครโฟนไร้สาย",
+  "type": "camera",
+  "status": "available",
+  "pricePerDay": 350,
+  "year": 2568
+}
+
+### Equipments - แก้ไขรายการ คาดหวัง 200
+PATCH {{host}}/equipments/3
+Content-Type: application/json
+
+{
+  "status": "borrowed",
+  "pricePerDay": 200
+}
+
+### Equipments - ลบรายการ คาดหวัง 204
+DELETE {{host}}/equipments/11
+
+### Equipments - กรณีข้อมูลผิด type คาดหวัง 400
+GET {{host}}/equipments?type=tablet
+
+### Equipments - กรณีไม่พบรายการ คาดหวัง 404
+GET {{host}}/equipments/99
+
+### Menus - อ่านรายการทั้งหมด
+GET {{host}}/menus?page=1&limit=3
+
+### Menus - กรอง shop และ maxPrice พร้อมกัน
+GET {{host}}/menus?shop=เรือทอง&maxPrice=60
+
+### Menus - ค้นหาด้วยชื่ออาหารหรือชื่อร้าน
+GET {{host}}/menus/search?q=เรือ
+
+### Menus - อ่านรายตัว
+GET {{host}}/menus/1
+
+### Menus - สร้างรายการ คาดหวัง 201
+POST {{host}}/menus
+Content-Type: application/json
+
+{
+  "name": "ผัดไทยกุ้ง",
+  "shop": "ร้านผัดไทย",
+  "category": "noodle",
+  "price": 70,
+  "spicyLevel": 2
+}
+
+### Menus - แก้ไขรายการ คาดหวัง 200
+PATCH {{host}}/menus/3
+Content-Type: application/json
+
+{
+  "price": 40
+}
+
+### Menus - ลบรายการ คาดหวัง 204
+DELETE {{host}}/menus/11
+
+### Menus - กรณี maxPrice ผิด คาดหวัง 400
+GET {{host}}/menus?maxPrice=abc
+
+### Menus - กรณีไม่พบรายการ คาดหวัง 404
+GET {{host}}/menus/99
+
+### Bookings - อ่านรายการทั้งหมด
+GET {{host}}/bookings?page=1&limit=3
+
+### Bookings - กรอง room และ date พร้อมกัน
+GET {{host}}/bookings?room=R301&date=2026-12-10
+
+### Bookings - ค้นหาจากชื่อผู้จอง
+GET {{host}}/bookings/search?q=ธนกฤต
+
+### Bookings - อ่านรายตัว
+GET {{host}}/bookings/1
+
+### Bookings - สร้างรายการ คาดหวัง 201
+POST {{host}}/bookings
+Content-Type: application/json
+
+{
+  "room": "R401",
+  "bookedBy": "กมลวรรณ ทองดี",
+  "date": "2026-12-20",
+  "startHour": 10,
+  "hours": 2
+}
+
+### Bookings - แก้ไขรายการ คาดหวัง 200
+PATCH {{host}}/bookings/2
+Content-Type: application/json
+
+{
+  "startHour": 14
+}
+
+### Bookings - ลบรายการ คาดหวัง 204
+DELETE {{host}}/bookings/11
+
+### Bookings - กรณี date ผิดรูปแบบ คาดหวัง 400
+GET {{host}}/bookings?date=20-12-2026
+
+### Bookings - กรณีข้อมูล POST ผิด startHour คาดหวัง 400
+POST {{host}}/bookings
+Content-Type: application/json
+
+{
+  "room": "R301",
+  "bookedBy": "ผู้ทดสอบ",
+  "date": "2026-12-20",
+  "startHour": 25,
+  "hours": 2
+}
+
+### Bookings - กรณีไม่พบรายการ คาดหวัง 404
+GET {{host}}/bookings/99
+
+### Bookings - room ผิด คาดหวัง 400
+GET {{host}}/bookings?room=R999
+
+### Bookings - page ไม่ใช่จำนวนเต็ม คาดหวัง 400
+GET {{host}}/bookings?page=abc
+
+### Bookings - limit เกิน 50 คาดหวัง 400
+GET {{host}}/bookings?limit=51
+
+### Bookings - วันที่ไม่มีจริง คาดหวัง 400
+GET {{host}}/bookings?date=2026-02-30
+
+### Bookings - POST ว่าง คาดหวัง 400
+POST {{host}}/bookings
+Content-Type: application/json
+
+{}
+
+### Bookings - POST สิ้นสุดเกิน 20 นาฬิกา คาดหวัง 400
+POST {{host}}/bookings
+Content-Type: application/json
+
+{
+  "room": "R301",
+  "bookedBy": "ผู้ทดสอบ",
+  "date": "2026-12-20",
+  "startHour": 19,
+  "hours": 2
+}
